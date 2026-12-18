@@ -1,14 +1,19 @@
-"""Write the one-line entry to /output/entry.txt."""
-import os
+"""Explain-a-job-to-grandma one-liner entry for make.fun."""
+from pathlib import Path
 
-LINE = "Grandma, a cloud engineer rents invisible shelves in someone else's warehouse, then gets blamed when the shelves hum at 3 a.m."
+ENTRY = (
+    "Grandma, a cloud engineer rents invisible shelves in "
+    "someone else's warehouse, then gets blamed when the "
+    "shelves hum at 3 a.m."
+)
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+def write_entry() -> None:
+    assert len(ENTRY.split()) <= 25, "entry must stay within 25 words"
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
